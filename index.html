@@ -749,9 +749,11 @@ var ITENS = [
     function secao(titulo, itens, plano) {
       total += itens.length;
       var sec = el("section", "group");
-      var h2 = el("h2", null, titulo);
-      h2.appendChild(el("small", null, itens.length + (itens.length === 1 ? " item" : " itens")));
-      sec.appendChild(h2);
+      if (titulo) {
+        var h2 = el("h2", null, titulo);
+        h2.appendChild(el("small", null, itens.length + (itens.length === 1 ? " item" : " itens")));
+        sec.appendChild(h2);
+      }
       if (plano && itens.some(function (i) { return precoNum(i) == null; })) {
         sec.appendChild(el("p", "item-note", "Itens sem preço na lista ficam no fim."));
       }
@@ -764,7 +766,7 @@ var ITENS = [
       var emDestaque = comodoAtual === "Todos";
       if (emDestaque) {
         var favs = ITENS.filter(function (i) { return i.favorito && passa(i); });
-        if (favs.length) secao("Os que mais queremos", favs, false);
+        if (favs.length) secao("", favs, false);
       }
       comodos.forEach(function (c) {
         var itens = ITENS.filter(function (i) { return i.comodo === c && passa(i) && !(emDestaque && i.favorito); });
